@@ -1,11 +1,8 @@
-/*requisões node*/
 
-//variaveis de ambiente
- require('dotenv').config();
 
 // requires do express
 const express = require("express")
-
+const router = express.Router();
 
 
 //requisição do jwt
@@ -16,25 +13,15 @@ const bcrypt = require('bcryptjs')
 
 
 ///modulo pessoal para conexão com o banco de dados
-const { pool } = require('../conecta_DB/conecta')
+const { pool } = require('../../config/conecta')
 
 /*------------------*/
 
 
 
-///configurrção basica servidor
-const app = express()
-
-app.use(express.json())
-
-
-// variavel para armazenar temporariamente os usuarios
-
-const users = [];
-
 
 ///// testeeeeee
-app.post('/teste', async (req, res) => {
+router.post('/teste', async (req, res) => {
   const { email, senha } = req.body
 
   const [teste] = await pool.execute(
@@ -52,7 +39,7 @@ app.post('/teste', async (req, res) => {
 
 /// rota do sistema de vericaçaão de login
 
-app.post('/login', async (req, res) => {
+router.post('/login', async (req, res) => {
  
   //recebe as informações para login
   const { email, senha } = req.body;
@@ -104,7 +91,7 @@ app.post('/login', async (req, res) => {
 
 /// rota para cadastrar novo usuario
 
-app.post('/newUser', async (req, res) => {
+router.post('/newUser', async (req, res) => {
   try {
     //pega informações da rota 
     const { email, senha } = req.body;
@@ -153,50 +140,4 @@ app.post('/newUser', async (req, res) => {
 });
 
 
-
-/// EPAÇO RESERVADOR PARA CONFIGURAÇÕES DE CADASTRO DE USUARIO.
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-const PORT = process.env.PORT || 3000;
-app.listen(PORT, () => console.log(`Servidor rodando em http://localhost:${PORT}`));
+module.exports = router;
