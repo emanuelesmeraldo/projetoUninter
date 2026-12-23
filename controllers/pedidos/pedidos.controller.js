@@ -2,14 +2,16 @@
 const canaisDePedido = ['TOTEM', 'APP', 'BALCAO','PICKUP','WEB']
 
 
-async function controllerCriarPedido(requisi,resposta) {
+async function controllerCriarPedido(req,res) {
+    
     
 
-    const verificaCanais = canaisDePedido.find(requisi.canalPedido)
+    if (!canaisDePedido.includes(req.canalPedido)){
 
-    if (verificaCanais==undefined){
-
-       // resposta.send("canal de compra inexistente")
+       res.send(req)
+      
+    }else{
+        return (res.send("ok"))
     }
    
      

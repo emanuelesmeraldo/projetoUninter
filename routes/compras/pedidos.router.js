@@ -10,7 +10,8 @@ const jwt = require('jsonwebtoken')
 router.post('/criarPedido',(req,res)=>{
     //função par verificar se está autenticado no jwt
     //const verific = verificaJwt()
-    controllerCriarPedido(req,res,token)
+    controllerCriarPedido(req.body,res)
+    
     
 
 
