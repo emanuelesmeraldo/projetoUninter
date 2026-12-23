@@ -1,10 +1,12 @@
 const express = require('express');
 const router = express.Router();
 
-const authRoutesLogin = require('./auth/login');
-// const comprasRoutes = require('./compras/compras'); // quando exportar o router de compras
+const authRoutes = require('./auth/login.router');
+const comprasRoutes = require('./compras/pedidos.router');
 
-router.use('/', authRoutesLogin);
-// router.use('/compras', comprasRoutes);
+
+
+router.use('/auth', authRoutes);
+router.use('/compras', comprasRoutes);
 
 module.exports = router;

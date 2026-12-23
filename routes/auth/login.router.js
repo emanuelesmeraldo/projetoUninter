@@ -1,6 +1,6 @@
 
 
-// requires do express
+// requires do express de rotas
 const express = require("express")
 const router = express.Router();
 
