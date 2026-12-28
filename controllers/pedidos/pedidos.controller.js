@@ -8,16 +8,24 @@ const canaisDePedido = ['TOTEM', 'APP', 'BALCAO','PICKUP','WEB']
 async function controllerCriarPedido(req,res) {
     
     
+//verifica se está sendo usa com canal de veda existente
 
-    if (!canaisDePedido.includes(req.canalPedido)){
+    if (canaisDePedido.includes(req.canalPedido)){
 
-       res.send(req)
+    //verifica se o id do produto está correto
+        if(res.clientId){
+            i
+
+
+        }
+        return (res.send("ok"))
+      
       
     }else{
-        return (res.send("ok"))
+         return res.status(404).send(req,'não encontrado');
     }
-   
-     
+
+    
        
     
     
