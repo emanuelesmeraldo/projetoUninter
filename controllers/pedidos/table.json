@@ -1,0 +1,12 @@
+{
+  "canalPedido": "TOTEM",
+  "clientId":12,
+  "itens":[
+    {
+      "produtoId":10,
+      "quantidade":2
+    }
+  ],
+"formaPagamento":"MOCK"
+  
+}
