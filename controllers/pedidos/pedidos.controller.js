@@ -1,3 +1,6 @@
+const pool = require('../../config/conecta.js')
+
+
 
 const canaisDePedido = ['TOTEM', 'APP', 'BALCAO','PICKUP','WEB']
 
