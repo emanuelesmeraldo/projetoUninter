@@ -2,33 +2,46 @@ const pool = require('../../config/conecta.js')
 
 
 
-const canaisDePedido = ['TOTEM', 'APP', 'BALCAO','PICKUP','WEB']
+const canaisDePedido = ['TOTEM', 'APP', 'BALCAO', 'PICKUP', 'WEB']
 
 
-async function controllerCriarPedido(req,res) {
-    
-    
-//verifica se está sendo usa com canal de veda existente
+async function controllerCriarPedido(req, res) {
+    const [user] = await pool.execute(
+                'SELECT email from usuarios WHERE id = ? LIMIT 1',
+                [req.clientId])
 
-    if (canaisDePedido.includes(req.canalPedido)){
+    //verifica se está sendo usa com canal de veda existente
 
-    //verifica se o id do produto está correto
-        if(res.clientId){
-            i
+    if (canaisDePedido.includes(req.canalPedido)) {
+
+        //verifica se o id do produto está correto
+        if (user[0] === undefined) {
+
+
+            return res.status(404).send(req, 'usuarionão encontrado');
+            
 
 
         }
-        return (res.send("ok"))
-      
-      
-    }else{
-         return res.status(404).send(req,'não encontrado');
+
+        else {
+            return (res.status(200).send("ok"))
+
+        }
+
+
+
+
     }
 
-    
-       
-    
-    
+    else {
+        return res.status(404).send(req, 'não encontrado');
+    }
+
+
+
+
+
 }
 
-module.exports = {controllerCriarPedido}
+module.exports = { controllerCriarPedido }
